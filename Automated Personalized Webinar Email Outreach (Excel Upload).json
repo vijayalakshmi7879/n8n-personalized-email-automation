@@ -1,0 +1,129 @@
+{
+  "name": "Automated Personalized Webinar Email Outreach (Excel Upload)",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Upload Contacts Excel",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Contact File",
+              "fieldType": "file",
+              "multipleFiles": false,
+              "acceptFileTypes": ".xlsx",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        -400,
+        0
+      ],
+      "id": "c204e429-63e4-406e-b401-baa7431ec904",
+      "name": "On form submission",
+      "webhookId": "94bb88ac-2ea9-4ef8-99ff-eb21ad26eef3"
+    },
+    {
+      "parameters": {
+        "operation": "xlsx",
+        "binaryPropertyName": "Contact_File",
+        "options": {
+          "sheetName": "Contacts"
+        }
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.2,
+      "position": [
+        -112,
+        0
+      ],
+      "id": "a64c0129-9882-42a5-b2ae-90277797168e",
+      "name": "Extract from File"
+    },
+    {
+      "parameters": {
+        "fromEmail": "your-email@gmail.com",
+        "toEmail": "={{ $json.Email }}",
+        "subject": "={{ $json.Name }}, you're invited to our free webinar",
+        "html": "=<p>Hi {{ $json.Name }},</p>\n<p>As a <strong>{{ $json.Position }}</strong> at <strong>{{ $json.Company }}</strong>, we'd love for you to join our free webinar on workplace automation.</p>\n<p>Reply to this email to get the joining link.</p>",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        128,
+        0
+      ],
+      "id": "e3e9d481-cd23-4f6a-9259-20817061296f",
+      "name": "Send an Email",
+      "webhookId": "00a2b237-eadf-4370-8157-be53a1e355b7",
+      "credentials": {
+        "smtp": {
+          "id": "oQE7rMxIQKUhAaMh",
+          "name": "SMTP account 2"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "content": "  # Personalized Email Automation — Excel Form Upload to SMTP Delivery",
+        "height": 352,
+        "width": 880,
+        "color": "#5DCBB8"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -576,
+        -160
+      ],
+      "id": "b06bc7db-cda5-497e-a7a4-606198598071",
+      "name": "Sticky Note"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Extract from File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File": {
+      "main": [
+        [
+          {
+            "node": "Send an Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "0c97ebd1-d55a-4c3f-8373-4126ee5154ad",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "2a3cbc4f9d1303d006ace35b1c88f4efdce003ce4327653ae07426d00e9b22f6"
+  },
+  "nodeGroups": [],
+  "id": "Vd5d1Wz8izI1x2zT",
+  "tags": []
+}
